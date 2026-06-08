@@ -1,0 +1,60 @@
+#main {
+    background-color: rgb(219, 207, 207);
+    padding: 20px;
+}
+
+#title {
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+}
+
+#img-div {
+    background-color: white;
+    padding: 20px;
+}
+
+#image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 2px;
+    contain: cover;
+}
+
+#img-caption {
+    font-weight: 600;
+    padding: 20px;
+    text-align: center;
+}
+
+#tribute-info {
+    text-align: center;
+    margin: 0 auto;
+    width: 300px;
+    padding-bottom: 20px;
+}
+
+#tribute-link {
+    display: flex;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+#tribute-link:hover {
+    color: brown;
+    opacity: 0.8;
+}
+
+#list {
+    list-style-type: "🚀 - ";
+    margin: 0 auto;
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}

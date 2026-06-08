@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Documentation Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Technical Documentation Page</h1>
+    <nav id="navbar">
+        <header>API Overview</header>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#getting_started" class="nav-link">Getting Started</a>
+        <a href="#api_endpoint" class="nav-link">API Endpoint</a>
+        <a href="#authentication" class="nav-link">Authentication</a>
+        <a href="#request_methods" class="nav-link">Request Methods</a>
+    </nav>
+    <main id="main-doc">
+        <section class="main-section" id="overview">
+            <header>Overview</header>
+            <p>Denote REST API is a powerful and customizable full-text and semantic search service that gives you full
+                control over the content in your search engine. The Search API is used by users who wish to manually
+                index and search their documents and control the crawling process for their documents and domains.</p>
+            <p>It is also used by users who want more control over their search indexing and search results. With this
+                Search API you can create your search engine on your own terms and rules.</p>
+        </section>
+        <section class="main-section" id="getting_started">
+            <header>Getting Started</header>
+            <p>Denote's API is wrapped around REST. Our API is designed to have predictable, resource-oriented URLs and
+                to use HTTP response codes to indicate API errors. In addition, we use built-in HTTP features (GET,
+                POST, DELETE, etc), which can be understood by off-the-shelf HTTP clients.</p>
+            <p>All responses are in JSON, including errors and objects. We also support cross-origin resource through
+                JSONP to allow you to interact securely with our API from a client-side web application.</p>
+        </section>
+        <section class="main-section" id="api_endpoint">
+            <header>API Endpoint</header>
+            <p>Denote's API strictly uses HTTPS protocol as a method of communication with clients. That means all
+                requests to the API service must be in HTTPS protocol.</p>
+            <p>The following endpoints form the basis of a resource URI. Combine the appropriate endpoint with the given
+                resource URIs, payloads, and HTTP headers to make a call.</p>
+            <mark><code>https://api.denote.io/api/v1/</code></mark>
+            <li>GET</li>
+            <li>POST</li>
+            <li>PUT</li>
+            <li>PATCH</li>
+            <li>DELETE</li>
+        </section>
+        <section class="main-section" id="authentication">
+            <header>Authentication</header>
+            <p>You may authenticate your access to the API using an API key that is automatically generated once you
+                register for an account.</p>
+            <p>The access_token parameter must be attached to calls that need authentication. For public search, this
+                parameter is not required.</p><br>
+            <code>curl -XGET "https://api.denote.io/api/v1/engines?access_token=32417746c29fd7401824dabe8a2b60d3e73e7f83"</code><br><br>
+            <em>Response</em><br>
+            <code>
+          [
+            {
+              "engine_id": "den52fbe6198b7e42r3qs83887671ote",
+              "engine_name": "Denote",
+              "documents": 26,
+              "domains": 1
+            }
+          ]
+        </code>
+            <code>
+          [
+            {
+              "engine_id": "fjhajkffmclmlckL",
+              "engine_name": "Dinky",
+              "documents": 46,
+              "domains": 3
+            }
+          ]
+        </code>
+        </section>
+        <section class="main-section" id="request_methods">
+            <header>Request Methods</header>
+            <p>Denote accepts raw JSON as its request data. For example, the following request data method is valid.</p>
+            <p>The <code>access_token</code> can also be provided in the body of the requested service. In the examples
+                provided in this documentation we will use the following format to provide access_token.</p><br>
+            <code>curl -X POST "https://api.denote.io/api/v1/engines" -d '{ "access_token": "32417746c29fd7401824dabe8a2b60d3e73e7f83", "engine_name": "Human Resources" }'</code><br><br>
+            <p>The access_token can be passed either as a query parameter in the URL or within the request body as part
+                of the JSON payload.</p>
+        </section>
+    </main>
+</body>
+
+</html>
